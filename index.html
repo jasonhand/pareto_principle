@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Pareto Principle (80/20 Rule)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 1rem 0;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: end;
+            height: 250px;
+            gap: 5px;
+            padding: 20px 0;
+        }
+
+        .bar {
+            flex: 1;
+            background: linear-gradient(to top, #e74c3c, #c0392b);
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .bar:hover {
+            filter: brightness(1.1);
+            transform: scaleX(1.05);
+        }
+
+        .bar.vital {
+            background: linear-gradient(to top, #2ecc71, #27ae60);
+        }
+
+        .bar.trivial {
+            background: linear-gradient(to top, #95a5a6, #7f8c8d);
+        }
+
+        .bar-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .pie-chart {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(#2ecc71 0deg 288deg, #95a5a6 288deg 360deg);
+            margin: 1rem auto;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .pie-chart::before {
+            content: '80%';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+        }
+
+        .interactive-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .slider-container {
+            margin: 1rem 0;
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #ddd;
+            outline: none;
+            margin: 1rem 0;
+        }
+
+        .slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .example {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .example h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .tooltip {
+            position: relative;
+            cursor: help;
+            color: #667eea;
+            text-decoration: underline;
+        }
+
+        .tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .legend {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>The Pareto Principle</h1>
+            <p>Also known as the 80/20 rule, this principle states that roughly 80% of consequences come from 20% of causes.</p>
+        </div>
+
+        <div class="content-grid">
+            <div class="card">
+                <h2>Visual Representation</h2>
+                <div class="chart-container">
+                    <div class="pie-chart"></div>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #2ecc71;"></div>
+                            <span>80% of Results</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #95a5a6;"></div>
+                            <span>20% of Causes</span>
+                        </div>
+                    </div>
+                </div>
+                <p>The pie chart shows the typical 80/20 distribution where a small portion of inputs (20%) generates the majority of outputs (80%).</p>
+            </div>
+
+            <div class="card">
+                <h2>Business Revenue Example</h2>
+                <div class="chart-container">
+                    <div class="bar-chart" id="revenueChart">
+                        <div class="bar vital" style="height: 90%;">
+                            <div class="bar-label">Top 20%<br>Customers</div>
+                            <div class="bar-value">$90k</div>
+                        </div>
+                        <div class="bar trivial" style="height: 30%;">
+                            <div class="bar-label">Middle 30%<br>Customers</div>
+                            <div class="bar-value">$30k</div>
+                        </div>
+                        <div class="bar trivial" style="height: 20%;">
+                            <div class="bar-label">Bottom 50%<br>Customers</div>
+                            <div class="bar-value">$20k</div>
+                        </div>
+                    </div>
+                </div>
+                <p>In this example, 20% of customers generate 64% of total revenue ($90k out of $140k total).</p>
+            </div>
+        </div>
+
+        <div class="interactive-section">
+            <h2>Interactive Pareto Simulator</h2>
+            <p>Adjust the slider to see how different distributions compare to the classic 80/20 rule:</p>
+            
+            <div class="slider-container">
+                <label for="paretoSlider">Vital Few Percentage: <span id="sliderValue">20%</span></label>
+                <input type="range" id="paretoSlider" class="slider" min="10" max="40" value="20">
+            </div>
+            
+            <div class="chart-container">
+                <div class="bar-chart" id="interactiveChart">
+                    <div class="bar vital" id="vitalBar" style="height: 80%;">
+                        <div class="bar-label" id="vitalLabel">20% Input</div>
+                        <div class="bar-value" id="vitalValue">80%</div>
+                    </div>
+                    <div class="bar trivial" id="trivialBar" style="height: 20%;">
+                        <div class="bar-label" id="trivialLabel">80% Input</div>
+                        <div class="bar-value" id="trivialValue">20%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Real-World Applications</h2>
+            <div class="examples">
+                <div class="example">
+                    <h3>📈 Business</h3>
+                    <p>80% of sales come from 20% of clients</p>
+                </div>
+                <div class="example">
+                    <h3>💰 Wealth Distribution</h3>
+                    <p>80% of wealth is owned by 20% of people</p>
+                </div>
+                <div class="example">
+                    <h3>🐛 Software Development</h3>
+                    <p>80% of bugs come from 20% of code</p>
+                </div>
+                <div class="example">
+                    <h3>⏰ Time Management</h3>
+                    <p>80% of productivity comes from 20% of tasks</p>
+                </div>
+                <div class="example">
+                    <h3>🏥 Healthcare</h3>
+                    <p>80% of healthcare costs come from 20% of patients</p>
+                </div>
+                <div class="example">
+                    <h3>📚 Learning</h3>
+                    <p>80% of knowledge comes from 20% of study material</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Key Insights</h2>
+            <p>The Pareto Principle teaches us to:</p>
+            <ul style="margin: 1rem 0; padding-left: 2rem;">
+                <li><strong>Focus on the vital few:</strong> Identify which 20% of activities produce 80% of results</li>
+                <li><strong>Optimize resource allocation:</strong> Invest more time and energy in high-impact areas</li>
+                <li><strong>Eliminate inefficiencies:</strong> Reduce time spent on low-value activities</li>
+                <li><strong>Make data-driven decisions:</strong> Use the 80/20 analysis to guide strategy</li>
+            </ul>
+            <p>Remember: The exact numbers don't have to be 80/20 - the principle is about recognizing that <span class="tooltip" data-tooltip="A small number of inputs often drive most of the outputs">unequal distribution is natural</span> in many systems.</p>
+        </div>
+    </div>
+
+    <script>
+        // Interactive slider functionality
+        const slider = document.getElementById('paretoSlider');
+        const sliderValue = document.getElementById('sliderValue');
+        const vitalBar = document.getElementById('vitalBar');
+        const trivialBar = document.getElementById('trivialBar');
+        const vitalLabel = document.getElementById('vitalLabel');
+        const trivialLabel = document.getElementById('trivialLabel');
+        const vitalValue = document.getElementById('vitalValue');
+        const trivialValue = document.getElementById('trivialValue');
+
+        slider.addEventListener('input', function() {
+            const vital = parseInt(this.value);
+            const trivial = 100 - vital;
+            const output = 100 - vital + 60; // Simple formula to show disproportionate output
+            const remainingOutput = 100 - output;
+
+            sliderValue.textContent = vital + '%';
+            
+            vitalBar.style.height = Math.min(output, 95) + '%';
+            trivialBar.style.height = Math.max(remainingOutput, 5) + '%';
+            
+            vitalLabel.textContent = vital + '% Input';
+            trivialLabel.textContent = trivial + '% Input';
+            vitalValue.textContent = Math.round(output) + '%';
+            trivialValue.textContent = Math.round(remainingOutput) + '%';
+        });
+
+        // Add hover effects to bars
+        document.querySelectorAll('.bar').forEach(bar => {
+            bar.addEventListener('mouseenter', function() {
+                this.style.filter = 'brightness(1.1)';
+            });
+            
+            bar.addEventListener('mouseleave', function() {
+                this.style.filter = 'brightness(1)';
+            });
+        });
+
+        // Animate bars on page load
+        window.addEventListener('load', function() {
+            const bars = document.querySelectorAll('.bar');
+            bars.forEach((bar, index) => {
+                bar.style.transform = 'scaleY(0)';
+                bar.style.transformOrigin = 'bottom';
+                bar.style.transition = 'transform 0.8s ease';
+                
+                setTimeout(() => {
+                    bar.style.transform = 'scaleY(1)';
+                }, index * 200);
+            });
+        });
+    </script>
+</body>
+</html>
